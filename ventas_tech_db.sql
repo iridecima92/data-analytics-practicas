@@ -1,3 +1,7 @@
+-- Proyecto: TechStore
+-- Motor: Microsoft SQL Server
+-- Propósito: Creación y carga de la base de datos Ventas_Tech_DB
+
 IF DB_ID('Ventas_Tech_DB') IS NULL
 BEGIN
     CREATE DATABASE Ventas_Tech_DB;
@@ -7,12 +11,14 @@ GO
 USE Ventas_Tech_DB;
 GO
 
+-- DROP TABLES
 DROP TABLE IF EXISTS ventas;
 DROP TABLE IF EXISTS productos;
 DROP TABLE IF EXISTS clientes;
 DROP TABLE IF EXISTS categorias;
 GO
 
+-- CREATE TABLES
 CREATE TABLE categorias (
     id_categoria INT PRIMARY KEY,
     nombre_categoria VARCHAR(50) NOT NULL,
@@ -49,6 +55,7 @@ CREATE TABLE ventas (
 );
 GO
 
+-- INSERT DATA
 INSERT INTO categorias (id_categoria, nombre_categoria, descripcion)
 VALUES
 (1, 'Computación', 'Laptops, PCs y monitores'),
@@ -92,6 +99,7 @@ VALUES
 (10, 5, 3, 2, 450.00, '2024-03-15');
 GO
 
+-- VALIDACIÓN
 SELECT * FROM categorias;
 SELECT * FROM clientes;
 SELECT * FROM productos;
